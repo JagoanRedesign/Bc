@@ -1,0 +1,23 @@
+version: '3.8'
+
+services:
+  telegram-broadcast:
+    build: .
+    container_name: telegram-broadcast
+    ports:
+      - "8080:8000"
+    environment:
+      - BROADCAST_API_KEY=${BROADCAST_API_KEY:-kunci975635885rii7}
+      - TZ=Asia/Jakarta
+    volumes:
+      - ./broadcast_data:/app/broadcast_data
+      - ./logs:/app/logs
+    restart: unless-stopped
+    mem_limit: 1g
+    mem_reservation: 512m
+    cpu_shares: 512
+    logging:
+      driver: "json-file"
+      options:
+        max-size: "10m"
+        max-file: "3"
